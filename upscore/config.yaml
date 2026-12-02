@@ -1,0 +1,58 @@
+# UPS Core as a Home Assistant app (formerly "add-on"): a member of a UPS
+# Core cluster on the Home Assistant host (docs/adr/0011 §2). This folder is
+# copied into an app repository as it is; see README.md.
+#
+# Two ways to install it:
+# - A local app, for a test Home Assistant: tools/ha_app_local.sh copies
+#   this folder, without `image`, with a FROM scratch Dockerfile and the
+#   static binary, into /addons/upscore there. Nothing is published.
+# - Listed in alex-savin/hassio-apps, the image public on ghcr.io
+#   (release.yml), `version` the release's: the Supervisor pulls
+#   image:version, so the image is pushed before the version is bumped.
+name: UPS Core
+version: "0.13.3"
+slug: upscore
+description: A UPS Core cluster member on the Home Assistant host, which can shut Home Assistant down in order with the other hosts
+# amd64 only for now: the house's Home Assistant OS is an amd64 VM.
+arch:
+  - amd64
+image: ghcr.io/alex-savin/upscore-linux-{arch}
+# The cluster's gossip (UDP) and peer links (TCP), mDNS and the API are on
+# this host's own address: no port mapping.
+host_network: true
+startup: services
+# The app page's "Open Web UI": the node's console on its API's port.
+webui: "http://[HOST]:[PORT:8551]/"
+# boot: auto, init: true (Docker's init runs the binary, which reaps its
+# children itself as well) and apparmor: true (apparmor.txt beside this
+# file) are the defaults, so not written out (the app linter refuses them).
+# No `map`: the node keeps everything in its own /data.
+#
+# The Supervisor (host/supervisor.c): `upscore` discovery, so the UPS Core
+# integration offers itself; and the host's shutdown (POST /host/shutdown),
+# which needs the manager role.
+hassio_api: true
+hassio_role: manager
+discovery:
+  - upscore
+options:
+  log_level: info
+  http_port: 8551
+  read_only: true
+  cluster_name: ""
+  cluster_secret: ""
+  seeds: []
+  advertise: ""
+# The binary checks every value again and says in the log which option is
+# wrong and what it must be, never quoting the file (it holds the secret).
+schema:
+  log_level: list(error|warn|info|debug)
+  http_port: port
+  read_only: bool
+  cluster_name: str?
+  cluster_secret: password?
+  seeds:
+    - str?
+  advertise: str?
+  gossip_port: port?
+  peer_port: port?

@@ -1,0 +1,55 @@
+#include <tunables/global>
+
+# UPS Core as a Home Assistant app (config.yaml): one static binary on an
+# empty image. Docker's init starts it as root; it reads the Supervisor's
+# /data/options.json, gives /data to user 10001 and runs as that user from
+# then on (--ha-options, --run-as). It runs itself again as a child to look
+# a name up and to send a request (a webhook, the Supervisor's). The
+# Supervisor renames the profile to the app's slug when it loads it.
+profile upscore flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # Docker's init (init: true) is the first process; it starts the binary,
+  # and the binary starts itself (--resolve, --webhook-send).
+  /sbin/docker-init mrix,
+  /upscore mrix,
+  @{PROC}/@{pid}/exe r,
+
+  # Only while it is root: read the options file (root's, 0600), give the
+  # data directory and what is in it to its user, become that user.
+  capability chown,
+  capability dac_override,
+  capability dac_read_search,
+  capability fowner,
+  capability setgid,
+  capability setuid,
+  # Docker's init stays root while the binary runs as 10001: passing it the
+  # stop signal needs kill, or every stop ends in the Supervisor's timeout
+  # (MQTT Core's and DNS Core's apps found it).
+  capability kill,
+
+  # The API, the cluster's gossip and links, mDNS, the broker, the
+  # Supervisor; the kernel's hotplug messages (a UPS plugged in).
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network netlink raw,
+
+  # Its data; the name servers and the Supervisor's name.
+  /data/ rw,
+  /data/** rwk,
+  /etc/resolv.conf r,
+  /etc/hosts r,
+  # A UPS on this host, when one is mapped to the app: its hidraw node and
+  # what sysfs says of it.
+  /dev/ r,
+  /dev/hidraw* rw,
+  /sys/class/hidraw/ r,
+  /sys/devices/** r,
+
+  # Stopping: Docker signals the init, the init passes it on to the binary
+  # (both in this profile, whatever slug it is renamed to).
+  signal (receive) peer=unconfined,
+  signal (send, receive) peer=*upscore,
+}

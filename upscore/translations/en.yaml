@@ -1,0 +1,42 @@
+configuration:
+  log_level:
+    name: Log level
+    description: How much the node says in the app's log.
+  http_port:
+    name: Console and API port
+    description: >-
+      The node's web console and API (HTTP), on all of the host's addresses.
+      Home Assistant itself has 8123.
+  read_only:
+    name: Read-only
+    description: >-
+      Never write to a UPS on this host: no self-tests, beeper or kill-power.
+      Only matters once a UPS is plugged into the Home Assistant host.
+  cluster_name:
+    name: Cluster name
+    description: >-
+      The UPS Core cluster this node joins, the same on every member. Empty:
+      the cluster's settings are the console's (Cluster page), as on any
+      node.
+  cluster_secret:
+    name: Cluster secret
+    description: >-
+      The cluster's secret, the same on every member: 32 to 128 bytes as 64
+      to 256 hex digits, or base64. Needed with a cluster name. Never shown
+      in the log.
+  seeds:
+    name: Seeds
+    description: >-
+      Members to find the cluster through, each an address with an optional
+      gossip port (192.0.2.10 or 192.0.2.10:7950). Empty: found over mDNS.
+  advertise:
+    name: Advertised address
+    description: >-
+      This host's own LAN address, the one the other members reach it at.
+      Empty: the address of the host's way out.
+  gossip_port:
+    name: Gossip port
+    description: The cluster's gossip (UDP). Empty: as the cluster's settings have it (7950 at first).
+  peer_port:
+    name: Peer port
+    description: The members' links (TCP). Empty: as the cluster's settings have it (7951 at first).
