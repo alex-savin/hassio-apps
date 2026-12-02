@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+
+- UPS Core 0.14.0 (Debian packages, armv7 builds): nothing changes in the
+  app.
+
 ## 0.13.5
 
 - Open Web UI opens the console inside Home Assistant (ingress), signed in
