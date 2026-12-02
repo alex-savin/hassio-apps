@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.13.5
+
+- Open Web UI opens the console inside Home Assistant (ingress), signed in
+  as you are there; it can also sit in the sidebar.
+- The options show their names and descriptions.
+- A device the app may not open is mentioned once in the log, not every
+  30 seconds.
+
+## 0.13.4
+
+- For aarch64 too: a Raspberry Pi, Home Assistant Green or Yellow.
+
 ## 0.13.3
 
 The first published version (UPS Core 0.13.3).

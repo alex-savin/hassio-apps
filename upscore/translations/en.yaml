@@ -6,7 +6,8 @@ configuration:
     name: Console and API port
     description: >-
       The node's web console and API (HTTP), on all of the host's addresses.
-      Home Assistant itself has 8123.
+      Home Assistant itself has 8123. Open Web UI reaches the console on
+      8551: keep it unless 8551 is taken.
   read_only:
     name: Read-only
     description: >-
@@ -36,7 +37,9 @@ configuration:
       Empty: the address of the host's way out.
   gossip_port:
     name: Gossip port
-    description: The cluster's gossip (UDP). Empty: as the cluster's settings have it (7950 at first).
+    description: >-
+      The cluster's gossip (UDP). Empty: as the cluster's settings have it (7950 at first).
   peer_port:
     name: Peer port
-    description: The members' links (TCP). Empty: as the cluster's settings have it (7951 at first).
+    description: >-
+      The members' links (TCP). Empty: as the cluster's settings have it (7951 at first).

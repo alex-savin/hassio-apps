@@ -11,7 +11,7 @@ A collection of Home Assistant add-ons for various integrations and services.
 | [MySubaru Websocket](mysubaru-ws/) | Exposes MySubaru vehicle state over websocket for Home Assistant integration | amd64, aarch64 |
 | [RTL-SDR AMR Receiver](rtlamr-ws/) | RTL-SDR Automatic Meter Reading Bridge | amd64, aarch64 |
 | [UPS Monitor](ups-monitor/) | Expose UPS statuses via go-ups for Home Assistant | amd64, aarch64 |
-| [UPS Core](upscore/) | A UPS Core cluster member on the Home Assistant host, which can shut Home Assistant down in order with the other hosts | amd64 |
+| [UPS Core](upscore/) | A UPS Core cluster member on the Home Assistant host, which can shut Home Assistant down in order with the other hosts | amd64, aarch64 |
 
 ## Installation
 
@@ -34,7 +34,7 @@ Each add-on has its own documentation:
 
 - The other add-ons listen on port 8080 by default; host port is user-configurable
 - They use `init: false` so s6 `/init` remains PID 1 and avoids `s6-overlay-suexec` errors
-- UPS Core uses the host's network (its cluster's gossip, peer links and mDNS) and serves its console on port 8551; it has no s6, so Docker's init runs it
+- UPS Core uses the host's network (its cluster's gossip, peer links and mDNS) and serves its console on port 8551, which Open Web UI shows inside Home Assistant (ingress); it has no s6, so Docker's init runs it
 
 ## Support
 

@@ -10,19 +10,27 @@
 #   (release.yml), `version` the release's: the Supervisor pulls
 #   image:version, so the image is pushed before the version is bumped.
 name: UPS Core
-version: "0.13.3"
+version: "0.13.5"
 slug: upscore
 description: A UPS Core cluster member on the Home Assistant host, which can shut Home Assistant down in order with the other hosts
-# amd64 only for now: the house's Home Assistant OS is an amd64 VM.
+# Both images are the release's static binary on an empty image: amd64 and
+# aarch64 (a Raspberry Pi, Home Assistant Green or Yellow).
 arch:
   - amd64
+  - aarch64
 image: ghcr.io/alex-savin/upscore-linux-{arch}
 # The cluster's gossip (UDP) and peer links (TCP), mDNS and the API are on
 # this host's own address: no port mapping.
 host_network: true
 startup: services
-# The app page's "Open Web UI": the node's console on its API's port.
-webui: "http://[HOST]:[PORT:8551]/"
+# The app page's "Open Web UI", and the sidebar if asked for: the console
+# through Home Assistant's ingress (as Zigbee2MQTT's), on the API's port.
+# The node lets the Supervisor's proxy in as Home Assistant's signed-in
+# admin (0.13.5), and the console takes its API from the page's own path.
+ingress: true
+ingress_port: 8551
+panel_icon: mdi:power-plug-battery
+panel_title: UPS Core
 # boot: auto, init: true (Docker's init runs the binary, which reaps its
 # children itself as well) and apparmor: true (apparmor.txt beside this
 # file) are the defaults, so not written out (the app linter refuses them).

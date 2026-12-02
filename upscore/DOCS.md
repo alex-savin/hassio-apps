@@ -16,15 +16,21 @@ Two ways, as on any node:
 - **In the console** (Open Web UI, then Cluster): leave the cluster's name
   empty in the options, and join from the Cluster page as on any node.
 
-The first time, claim the node: the log says its setup token, and the
-console asks for it with the admin's user and password.
+Open Web UI shows the console inside Home Assistant (its ingress), with no
+sign-in of its own: Home Assistant has signed you in, as an admin. To reach
+the node from elsewhere (its address and port 8551, or the UPS Core
+integration's own sign-in), claim it first: the log says its setup token,
+and the console asks for it with the admin's user and password. Changes the
+whole cluster shares (rules, API tokens) go to the cluster's leader, which
+does not take Home Assistant's word: make them signed in, or on another
+node.
 
 ## Options
 
 | Option | What |
 |---|---|
 | Log level | error, warn, info or debug |
-| Console and API port | the node's console and API (HTTP), 8551 |
+| Console and API port | the node's console and API (HTTP), 8551; Open Web UI reaches the console there, so keep it unless 8551 is taken |
 | Read-only | never write to a UPS on this host (on by default) |
 | Cluster name, Cluster secret | the cluster to join; empty: the console's settings |
 | Seeds | addresses to find the cluster through (`192.0.2.10` or `192.0.2.10:7950`) |
