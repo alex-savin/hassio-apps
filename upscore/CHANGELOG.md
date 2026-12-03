@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.2
+
+- The console here can run self-tests and the beeper, and show history,
+  for the UPSes of the other members too (they need UPS Core 0.14.2).
+
+## 0.14.1
+
+- A node renamed (its name in the console's settings, or its host's name)
+  is known by the new name across the cluster at once, without a restart.
+
 ## 0.14.0
 
 - UPS Core 0.14.0 (Debian packages, armv7 builds): nothing changes in the
