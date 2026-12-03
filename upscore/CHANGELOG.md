@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+
+- Each UPS's battery gets a verdict, good, watch or replace, from its
+  replace flag, its last self-test and the wear measured over outages;
+  in the console's data, MQTT and the integration (0.4.0).
+
 ## 0.14.2
 
 - The console here can run self-tests and the beeper, and show history,
