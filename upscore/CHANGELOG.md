@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.0
+
+- A runtime of its own for each UPS, learned from its battery's last deep
+  discharge (a deep self-test, or an outage that ran it low): the UPS's
+  own estimate assumes a new battery. Rules use the lower of the two; the
+  console, MQTT and the integration (0.5.0) show it.
+- The console shows each battery's verdict: a chip on the UPS's card, a
+  Battery card on its page, and the overview says which battery needs
+  watching or replacing, and why.
+
 ## 0.15.0
 
 - Each UPS's battery gets a verdict, good, watch or replace, from its
