@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-04
+
+Tuned on a replay of the account's full shipping-mail history (3,646 emails,
+2016–2026) through the add-on's own pipeline.
+
+### Added
+
+- **Full parcel history.** Parcels are archived, never purged. On first start
+  a one-time background import rebuilds the history from past shipping mail,
+  using each email's own date; imported parcels go straight to the archive so
+  the sensors don't jump.
+- **eBay order store.** eBay mail goes to its own store (`GET /api/orders`,
+  with one event per email) instead of becoming parcels.
+
+### Changed
+
+- Sender and recipient names keep their original capitalization, and ALL-CAPS
+  or all-lowercase names are shown in normal case ("John Smith",
+  "Google LLC"). Names stored by earlier versions are fixed on start.
+- Status history, delivered time and first-seen time come from the emails'
+  send time, not from when they were processed.
+- Undelivered parcels with no news for 30 days are archived.
+
+### Fixed
+
+- Order, item, invoice and purchase-order numbers that happen to pass a
+  carrier checksum (e.g. eBay item IDs) no longer become parcels (22 false
+  parcels in the history).
+- FedEx Ground and SmartPost tracking numbers are recognized (wrong FedEx
+  Ground checksum; 26 missed parcels).
+- "On its way" / "could not be delivered" emails are no longer marked
+  delivered; the carrier's own subject decides delivered, failed delivery and
+  exception.
+- Estimated delivery is found in current FedEx emails; "left at" is only
+  taken from delivery confirmations (no more "mailbox" from email footers).
+- Quoted-printable email bodies are no longer decoded twice.
+
 ## [1.7.0] - 2026-07-18
 
 Ported three ideas from

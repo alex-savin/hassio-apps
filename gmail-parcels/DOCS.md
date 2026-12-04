@@ -166,10 +166,21 @@ Save + restart after entering keys.
 - Each push triggers a Gmail history sync; new messages are run through the
   detector + NER, and matching parcels are stored in a SQLite DB at
   `/data/parcels.db` (persistent across restarts and updates).
-- Delivered parcels are archived 7 days after delivery and purged 30 days after
-  that.
-- Detection is push-only — it processes mail that arrives **after** the add-on
-  is running; it does not backfill mail received while it was stopped.
+- **The full parcel history is kept.** Delivered parcels move to the archive
+  7 days after delivery; parcels that never got a delivery update move there
+  after 30 days without news. Archived parcels (status history and photos
+  included) are never deleted.
+- **Past mail is imported once.** On first start the add-on replays the
+  mailbox's past shipping mail in the background (~15–20 minutes for a few
+  thousand emails), oldest first, using each email's own date. Old parcels go
+  straight to the archive, so the Home Assistant sensors don't jump.
+- After a restart the add-on resumes from where it stopped, so mail that
+  arrived while it was down is still processed.
+- **eBay mail is kept apart.** eBay notifications describe orders (order and
+  item numbers, seller), not carrier shipments. They go to a separate order
+  store (`GET /api/orders`) and never appear as parcels or in the sensors.
+- Sender and recipient names are shown in normal capitalization, even when a
+  carrier prints them in ALL CAPS or all lowercase.
 
 ## Web UI
 
@@ -194,6 +205,7 @@ Served on port `8080` (consumed by the companion integration and the web UI):
 | `GET /api/parcels/{tracking}` | A single parcel by tracking number. |
 | `GET /api/archived` | Archived parcels. |
 | `GET /api/history` | All parcels, active and archived. |
+| `GET /api/orders` | eBay orders (separate store), each with the emails behind it. |
 | `GET /photos/{tracking}` | Delivery-proof photo for a parcel. |
 | `GET /ws` | WebSocket stream; pushes the full parcel list on every change. |
 
