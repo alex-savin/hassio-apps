@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1
+
+- The console's State flags show "No battery" for a UPS that reports none.
+
 ## 0.17.0
 
 - The learned runtime counts down during an outage even when the UPS's
