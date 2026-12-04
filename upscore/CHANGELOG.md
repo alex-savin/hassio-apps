@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.17.0
+
+- The learned runtime counts down during an outage even when the UPS's
+  charge reading stays high, as it does with LiFePO4 batteries.
+- "New battery fitted…" on a UPS's Battery card: the new battery's wear
+  and learned runtime start again.
+- A UPS that reports no battery is judged "replace"; APC's 0xFFFF delay
+  reads as none counting; padded serials no longer end the UPS's ID in
+  dashes (such a UPS gets a new ID once).
+
 ## 0.16.0
 
 - A runtime of its own for each UPS, learned from its battery's last deep

@@ -10,7 +10,7 @@
 #   (release.yml), `version` the release's: the Supervisor pulls
 #   image:version, so the image is pushed before the version is bumped.
 name: UPS Core
-version: "0.16.0"
+version: "0.17.0"
 slug: upscore
 description: A UPS Core cluster member on the Home Assistant host, which can shut Home Assistant down in order with the other hosts
 # Both images are the release's static binary on an empty image: amd64 and
