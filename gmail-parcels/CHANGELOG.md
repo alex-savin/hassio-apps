@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-04
+
+### Changed
+
+- Updated dependencies: Google Pub/Sub, Google API and OAuth clients, and the
+  SQLite driver (SQLite 3.53.4). No behaviour changes.
+
 ## [1.8.1] - 2026-12-04
 
 ### Fixed
