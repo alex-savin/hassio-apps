@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-04
+
+### Fixed
+
+- Recipient: a greeting like "Hi, Jane Doe. Your package from…" no longer
+  pulls the next sentence into the name.
+- Sender: names starting with "The" (THE HOME DEPOT) are kept, and store codes
+  ("Inc #061") are cut off instead of losing the sender.
+- "Scheduled for shipment" mail (ShipStation) is read as *label created*.
+- USPS tracking alerts from `uspsshippingapis.com` count as USPS's own mail.
+
 ## [1.8.0] - 2026-12-04
 
 Tuned on a replay of the account's full shipping-mail history (3,646 emails,
