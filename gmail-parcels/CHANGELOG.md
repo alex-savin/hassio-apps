@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.3] - 2026-12-04
+
+### Fixed
+
+- The NER model loads again. In 1.8.2 a dependency update needed a newer ONNX
+  Runtime than the add-on ships, so the model failed to load and only the
+  regex extractor ran.
+
 ## [1.8.2] - 2026-12-04
 
 ### Changed
