@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.2
+
+- The web UI opens from the sidebar when Home Assistant is reached through
+  a CDN and a reverse proxy (it was refused: too many header lines).
+
 ## 0.17.1
 
 - The console's State flags show "No battery" for a UPS that reports none.
