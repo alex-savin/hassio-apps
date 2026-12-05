@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.3
+
+- Load and power for an APC Back-UPS RS, which keeps them where UPS Core did
+  not look; its learned runtime can now be taught by a deep self-test.
+
 ## 0.17.2
 
 - The web UI opens from the sidebar when Home Assistant is reached through
