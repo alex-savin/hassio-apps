@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.4
+
+- A UPS plugged in is seen within a few tenths of a second, not a second
+  late.
+
 ## 0.17.3
 
 - Load and power for an APC Back-UPS RS, which keeps them where UPS Core did
