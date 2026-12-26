@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-26
+
+### Changed
+
+- New icon and logo.
+
+### Fixed
+
+- Climate presets defined by Subaru, such as "Full Cool", are available again.
+  They were missing in 1.3.0 (go-mysubaru v2.1.1).
+
 ## [1.3.0] - 2026-12-26
 
 ### Changed
