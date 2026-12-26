@@ -2,6 +2,59 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+## [1.3.0] - 2026-12-26
+
+### Changed
+
+- Upgraded to go-mysubaru v2.1.0. A remote command is sent only once, and is
+  `finished` only if the vehicle confirmed it.
+
+- **The API port is no longer published on the host by default.** The MySubaru
+  integration does not need it, but anyone on the network could use it to unlock
+  the car. If you connect from another machine, set the host port in the app's
+  network settings, and preferably an `api_token` as well.
+- Location polling defaults to once per hour instead of every 5 minutes, because
+  each request wakes up the vehicle and uses its battery. Configured values are
+  kept.
+- `POST /auth/config` and `/auth/verify` answer after the login. The vehicles are
+  loaded in the background, which previously could exceed the 10 seconds that the
+  integration waits.
+- `remote_start` with a delay answers `scheduled` as soon as it is accepted. The
+  final status follows on the websocket.
+
+### Added
+
+- `api_token` option: clients must send it as `Authorization: Bearer <token>`.
+  This needs version 1.3.0 of the integration.
+- `/auth/status` reports `state` and, if the login does not work, `error`.
+- Failed commands include the reason in `message`, and `ev_charge_settings`
+  returns the settings.
+- `ReportedAt` in the vehicle data: when the vehicle sent its state, which can be
+  long before it was fetched.
+
+### Fixed
+
+- **A locked car could be shown as unlocked for up to an hour.** Vehicles often
+  report that they are unlocked when parked, but not that they are locked a moment
+  later. The app now asks once more after 3 minutes, unless
+  `location_poll_interval_seconds` is 0.
+- A state that the vehicle reported before a confirmed lock or unlock command no
+  longer replaces the new state after 2 minutes.
+- **Requests from other web sites are rejected.** Any page open in a browser on
+  the same network could unlock or start the car.
+- The app no longer gives up on MySubaru after an outage at startup, and its API
+  is available during an outage.
+- Rejected credentials are not sent again for an hour, to avoid locking the
+  account, and a pending 2FA verification can be completed after a restart.
+- Crash with `concurrent write to websocket connection`.
+- New websocket clients get the state of all vehicles, not the last message.
+- Old data is no longer sent as new when MySubaru can't be reached, and the
+  failure is logged.
+- `poll_interval_seconds` sent to `/auth/config` is used again after a restart.
+- A failed location request no longer causes a new login.
+
 ## [1.2.1] - 2026-06-22
 
 ### Fixed

@@ -10,4 +10,13 @@ configuration:
     description: Ogni quanto interrogare lo stato del veicolo in secondi.
   location_poll_interval_seconds:
     name: Intervallo di polling posizione
-    description: Ogni quanto interrogare la posizione del veicolo in secondi.
+    description: >-
+      Ogni quanto richiedere la posizione del veicolo, in secondi (0 =
+      disattivato). Ogni richiesta risveglia il veicolo e ne consuma la
+      batteria.
+  api_token:
+    name: Token API
+    description: >-
+      Se impostato, i client devono inviare questo token (Authorization:
+      Bearer). Inserire lo stesso token nell'integrazione MySubaru (successiva
+      alla versione 1.2.1).

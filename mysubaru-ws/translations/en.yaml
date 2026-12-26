@@ -8,4 +8,12 @@ configuration:
     description: How often to poll vehicle status in seconds.
   location_poll_interval_seconds:
     name: Location Poll Interval
-    description: How often to poll vehicle location in seconds.
+    description: >-
+      How often to ask the vehicle for its position, in seconds (0 =
+      disabled). Every request wakes up the vehicle and uses its battery.
+  api_token:
+    name: API Token
+    description: >-
+      If set, clients must send this token (Authorization: Bearer). Enter the
+      same token in the MySubaru integration, which needs a version newer than
+      1.2.1.

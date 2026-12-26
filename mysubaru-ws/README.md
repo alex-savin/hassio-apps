@@ -24,8 +24,22 @@ Home Assistant app that exposes MySubaru vehicle state over a websocket for inte
 | Option | Description | Default |
 |--------|-------------|---------|
 | `log_level` | Log verbosity (debug, info, warn, error) | `info` |
-| `poll_interval_seconds` | How often to poll vehicle status | `300` (5 min) |
-| `location_poll_interval_seconds` | How often to update GPS location (0 to disable) | `300` (5 min) |
+| `poll_interval_seconds` | How often to fetch the state that MySubaru has stored. This doesn't contact the vehicle | `300` (5 min) |
+| `location_poll_interval_seconds` | How often to ask the vehicle for its position and current state (0 to never ask). Each request wakes up the vehicle and uses its battery | `3600` (1 hour) |
+| `api_token` | If set, clients must send `Authorization: Bearer <token>`. Enter the same token in the integration, which needs version 1.3.0 or newer | - |
+
+### How current is the data?
+
+MySubaru only stores what the vehicle last sent. The vehicle sends its state on
+some events, such as the end of a trip, but not every time it is locked or
+unlocked. So it can be shown as unlocked although it was locked with the key a
+moment after parking, however often MySubaru is polled.
+
+Only a location request makes the vehicle send its current state. The app sends
+one every `location_poll_interval_seconds`, and one three minutes after the
+vehicle was reported as unlocked. A door that is unlocked with the key can still
+go unnoticed until the next one. `ReportedAt` in the vehicle data is when the
+vehicle sent its state; `timestamp` is only when the app fetched it.
 
 ## Endpoints
 
@@ -53,7 +67,9 @@ See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete endpoint reference.
 
 ## Port Configuration
 
-The app listens on internal port `8080`. Map any host port in Supervisor, then configure your integration with `ws://<ha-host>:<host_port>/ws`.
+The app listens on port `8080` inside the Home Assistant network, where the integration reaches it at `ws://a06ed963-mysubaru-ws:8080/ws`. The port is not published on the host by default.
+
+To connect from another machine, set a host port in the app's network settings and use `ws://<ha-host>:<host_port>/ws`. **Anyone who can reach the port can unlock and start the car**, so set an `api_token` too, unless the integration connects through that port. Requests from other web sites are always rejected.
 
 ## Documentation
 

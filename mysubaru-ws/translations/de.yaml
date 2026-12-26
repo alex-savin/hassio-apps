@@ -10,4 +10,13 @@ configuration:
     description: Wie oft der Fahrzeugstatus in Sekunden abgefragt wird.
   location_poll_interval_seconds:
     name: Standort-Abfrageintervall
-    description: Wie oft der Fahrzeugstandort in Sekunden abgefragt wird.
+    description: >-
+      Wie oft die Position des Fahrzeugs in Sekunden angefordert wird (0 =
+      deaktiviert). Jede Anforderung weckt das Fahrzeug und belastet seine
+      Batterie.
+  api_token:
+    name: API-Token
+    description: >-
+      Falls gesetzt, müssen Clients dieses Token senden (Authorization:
+      Bearer). Dasselbe Token in der MySubaru-Integration eintragen (neuer als
+      Version 1.2.1).

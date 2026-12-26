@@ -12,5 +12,12 @@ configuration:
   location_poll_interval_seconds:
     name: Intervalle de sondage de localisation
     description: >-
-      À quelle fréquence interroger la localisation du véhicule
-      en secondes.
+      À quelle fréquence demander la position du véhicule, en secondes (0 =
+      désactivé). Chaque demande réveille le véhicule et sollicite sa
+      batterie.
+  api_token:
+    name: Jeton d'API
+    description: >-
+      S'il est défini, les clients doivent envoyer ce jeton (Authorization:
+      Bearer). Saisissez le même jeton dans l'intégration MySubaru (plus
+      récente que la version 1.2.1).

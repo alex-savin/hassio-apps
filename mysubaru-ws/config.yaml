@@ -1,6 +1,6 @@
 ---
 name: MySubaru Websocket
-version: "1.2.1"
+version: "1.3.0"
 slug: mysubaru-ws
 description: >-
   Exposes MySubaru vehicle state over websocket for Home Assistant integration.
@@ -10,17 +10,18 @@ arch:
 startup: services
 init: false
 ports:
-  8080/tcp: 8080
+  8080/tcp: null
 ports_description:
-  8080/tcp: Websocket and health endpoints (host port configurable)
+  8080/tcp: HTTP and websocket API (not needed by the integration)
 schema:
   log_level: "list(debug|info|warn|error)"
-  poll_interval_seconds: int?
-  location_poll_interval_seconds: int?
+  poll_interval_seconds: "int(1,)?"
+  location_poll_interval_seconds: "int(0,)?"
+  api_token: "password?"
 options:
   log_level: info
   poll_interval_seconds: 300
-  location_poll_interval_seconds: 300
+  location_poll_interval_seconds: 3600
 environment:
   WS_LISTEN_ADDR: ":8080"
 image: "ghcr.io/alex-savin/{arch}-app-mysubaru-ws"

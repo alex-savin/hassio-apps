@@ -10,4 +10,11 @@ configuration:
   location_poll_interval_seconds:
     name: Intervalo de sondeo de ubicación
     description: >-
-      Con qué frecuencia sondear la ubicación del vehículo en segundos.
+      Con qué frecuencia pedir la posición del vehículo, en segundos (0 =
+      desactivado). Cada petición despierta el vehículo y consume su batería.
+  api_token:
+    name: Token de API
+    description: >-
+      Si se define, los clientes deben enviar este token (Authorization:
+      Bearer). Introduzca el mismo token en la integración MySubaru (posterior
+      a la versión 1.2.1).

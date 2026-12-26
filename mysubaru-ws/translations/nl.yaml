@@ -8,4 +8,12 @@ configuration:
     description: Hoe vaak de voertuigstatus wordt opgevraagd in seconden.
   location_poll_interval_seconds:
     name: Locatie poll-interval
-    description: Hoe vaak de voertuiglocatie wordt opgevraagd in seconden.
+    description: >-
+      Hoe vaak de positie van het voertuig wordt opgevraagd, in seconden (0 =
+      uitgeschakeld). Elke aanvraag wekt het voertuig en belast de accu.
+  api_token:
+    name: API-token
+    description: >-
+      Indien ingesteld, moeten clients dit token meesturen (Authorization:
+      Bearer). Voer hetzelfde token in bij de MySubaru-integratie (nieuwer dan
+      versie 1.2.1).

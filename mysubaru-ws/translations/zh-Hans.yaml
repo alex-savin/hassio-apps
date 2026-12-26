@@ -8,4 +8,9 @@ configuration:
     description: 轮询车辆状态的频率（秒）。
   location_poll_interval_seconds:
     name: 位置轮询间隔
-    description: 轮询车辆位置的频率（秒）。
+    description: >-
+      请求车辆位置的频率（秒，0 = 禁用）。每次请求都会唤醒车辆并消耗电池电量。
+  api_token:
+    name: API 令牌
+    description: >-
+      设置后，客户端必须发送此令牌（Authorization: Bearer）。请在 MySubaru 集成（高于 1.2.1 版本）中填写相同的令牌。
