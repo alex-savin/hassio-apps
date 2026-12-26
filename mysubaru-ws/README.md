@@ -1,10 +1,22 @@
 # MySubaru Websocket App
 
-Home Assistant app that exposes MySubaru vehicle state over a websocket for integration with Home Assistant.
+Home Assistant app (formerly called add-on) that logs in to MySubaru and provides the state and the remote control of your vehicles to the [MySubaru integration](https://github.com/alex-savin/hassio-integration-mysubaru). It runs on amd64 and aarch64.
+
+## Installation
+
+1. Add the repository to Home Assistant:
+
+   [![Add the repository to your Home Assistant instance.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Falex-savin%2Fhassio-apps)
+
+   Or open the app store in the settings, click the three dots (⋮) → **Repositories**, and add `https://github.com/alex-savin/hassio-apps`.
+2. Install **MySubaru Websocket** and start it.
+3. Install the [MySubaru integration](https://github.com/alex-savin/hassio-integration-mysubaru), and enter your MySubaru credentials there. The app itself needs no configuration.
+
+The app stores the credentials, so it logs in by itself after a restart. The log says so if MySubaru rejects them or asks for a verification code.
 
 ## Features
 
-- Real-time vehicle status via websocket
+- Vehicle status via websocket, sent to the integration after every poll and command
 - Configurable polling intervals for vehicle and location data
 - Full vehicle control: lock/unlock, remote start/stop, horn, lights, EV charge
 - Safety alerts: geofence, speed fence, curfew with activate/deactivate controls
@@ -57,13 +69,27 @@ vehicle sent its state; `timestamp` is only when the app fetched it.
 
 ### Vehicle Commands (`POST /vehicle/{vin}/{action}`)
 
-Lock/Unlock, Remote Start/Stop, Horn, Lights, EV Charge, Valet Mode, GeoFence, Speed Fence, Curfew, Trip Log, POI, Climate Presets, Roadside Assistance, and Cancel operations.
+| Area | Actions |
+|------|---------|
+| Locks | `lock`, `unlock`, `lock_cancel`, `unlock_cancel` |
+| Engine | `remote_start`, `remote_stop`, `engine_start_cancel` |
+| Horn and lights | `horn_start`, `horn_stop`, `lights_start`, `lights_stop`, `lights_cancel`, `horn_lights_cancel` |
+| EV charging | `ev_charge`, `save_ev_charge_settings`, `delete_ev_charge_schedule` |
+| Valet mode | `valet_start`, `valet_stop`, `save_valet_settings` |
+| Geofence | `geofence_activate`, `geofence_deactivate`, `set_geofence`, `update_geofence`, `delete_geofence`, `save_geofence_settings` |
+| Speed fence | `speedfence_activate`, `speedfence_deactivate`, `set_speedfence`, `save_speedfence_settings` |
+| Curfew | `curfew_activate`, `curfew_deactivate`, `set_curfew`, `save_curfew_settings` |
+| Trips | `triplog_start`, `triplog_stop`, `delete_trip` |
+| Destinations | `send_poi`, `save_favorite_poi` |
+| Climate presets | `save_climate_presets`, `delete_climate_preset` |
+| Roadside assistance | `request_roadside_assistance` |
+| Location | `poll`: ask the vehicle for its position and current state |
+
+The answer to a command comes when the vehicle has confirmed it, or after 75 seconds at the latest. Its `status` is `finished`, `error`, `scheduled` (a remote start with a delay) or `timeout`; after a `timeout` the vehicle may still carry it out. Saving or deleting settings is answered with `ok`.
 
 ### Vehicle Data (`GET /vehicle/{vin}/{action}`)
 
-Trips, Valet Status/Settings, GeoFence/Speed Fence/Curfew Settings, EV Charge Settings, Recalls, Warning Lights, Roadside Assistance Info, Favorite POIs, Model Info.
-
-See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete endpoint reference.
+`trips`, `valet_status`, `valet_settings`, `geofence_settings`, `speedfence_settings`, `curfew_settings`, `ev_charge_settings`, `recalls`, `warning_lights`, `roadside_assistance`, `favorite_pois`, `model_info`
 
 ## Port Configuration
 
@@ -73,4 +99,10 @@ To connect from another machine, set a host port in the app's network settings a
 
 ## Documentation
 
-See [DOCS.md](DOCS.md) for development setup, building, and architecture details.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version
+- [DOCS.md](DOCS.md): development setup and building
+- `docs/ARCHITECTURE.md` in the source repository: request bodies, message formats and architecture
+
+## License
+
+[MIT](LICENSE)
