@@ -12,3 +12,9 @@ configuration:
       Con quale frequenza aggiornare la mappa live del robot aspirapolvere
       durante una pulizia, in secondi (minimo 2, 0 per disabilitare lo
       streaming della mappa live).
+  api_token:
+    name: Token API
+    description: >-
+      Se impostato, i client devono inviare questo token (Authorization:
+      Bearer). Inserire lo stesso token nell'integrazione Xiaomi Home
+      (successiva alla versione 1.3.0).

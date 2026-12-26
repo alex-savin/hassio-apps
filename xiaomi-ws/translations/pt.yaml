@@ -12,3 +12,9 @@ configuration:
       Com que frequência atualizar o mapa em direto do aspirador enquanto uma
       limpeza está a decorrer, em segundos (mínimo 2, 0 para desativar a
       transmissão do mapa em direto).
+  api_token:
+    name: Token da API
+    description: >-
+      Se definido, os clientes têm de enviar este token (Authorization:
+      Bearer). Introduza o mesmo token na integração Xiaomi Home
+      (posterior à versão 1.3.0).

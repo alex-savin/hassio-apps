@@ -12,3 +12,9 @@ configuration:
       Wie oft die Live-Karte des Saugroboters während einer laufenden Reinigung
       aktualisiert wird, in Sekunden (Minimum 2, 0 zum Deaktivieren des
       Live-Karten-Streamings).
+  api_token:
+    name: API-Token
+    description: >-
+      Falls gesetzt, müssen Clients dieses Token senden (Authorization:
+      Bearer). Dasselbe Token in der Xiaomi-Home-Integration eintragen
+      (neuer als Version 1.3.0).

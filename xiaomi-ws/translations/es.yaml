@@ -11,3 +11,9 @@ configuration:
     description: >-
       Con qué frecuencia se actualiza el mapa en vivo del aspirador mientras hay una
       limpieza en curso, en segundos (mínimo 2, 0 para desactivar la transmisión del mapa en vivo).
+  api_token:
+    name: Token de API
+    description: >-
+      Si se define, los clientes deben enviar este token (Authorization:
+      Bearer). Introduzca el mismo token en la integración Xiaomi Home
+      (posterior a la versión 1.3.0).

@@ -12,3 +12,9 @@ configuration:
       Hoe vaak de live stofzuigerkaart wordt vernieuwd terwijl een
       schoonmaakbeurt loopt, in seconden (minimaal 2, 0 om live kaartstreaming
       uit te schakelen).
+  api_token:
+    name: API-token
+    description: >-
+      Indien ingesteld, moeten clients dit token meesturen
+      (Authorization: Bearer). Voer hetzelfde token in bij de Xiaomi
+      Home-integratie (nieuwer dan versie 1.3.0).

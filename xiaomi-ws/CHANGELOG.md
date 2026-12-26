@@ -4,6 +4,42 @@ All notable changes to this add-on are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.1.0] - 2026-12-26
+
+### Added
+
+- Watchdog support. If **Watchdog** is on, Home Assistant restarts the app when
+  it stops responding or a poll hangs for more than an hour. An outage of the
+  Xiaomi cloud or a rejected login does not cause a restart.
+- `/healthz` answers 503 if polling is stuck.
+- `api_token` option: clients must send this token. The integration needs a
+  version newer than 1.3.0 for it.
+- `auth_status` websocket message, so that Home Assistant can ask for a new login.
+
+### Changed
+
+- New icon and logo.
+- While cleaning, the status is updated together with the live map, not only every
+  `poll_interval_seconds`. It is also checked several times after a command.
+
+### Fixed
+
+- Other web sites could control the vacuum through the browser of someone on the
+  same network. Their requests are now rejected.
+- The `rpc` endpoint reached every device of the Mi account, not only vacuums.
+- An expired login was never renewed: the re-authentication did nothing.
+- A failed login replaced the working one, and a wrong password was accepted if
+  the device ID matched the stored session.
+- After a restart of Home Assistant, entities could be missing until the next poll.
+- Websocket messages could be corrupted when a client connected during an update.
+- Commands waited for map downloads, up to about ten seconds.
+- The live map could stop right after the start of a cleaning, or never stop while
+  the vacuum was unreachable.
+- Rooms stayed without names if loading the names failed once.
+- `build.sh` works with a local `go.work` file.
+
 ## [1.0.0] - 2026-06-22
 
 Initial release. Bridges the Xiaomi Home (MIoT) cloud to Home Assistant via

@@ -6,7 +6,7 @@
 WS_LISTEN_ADDR=":8080" \
 POLL_INTERVAL_SECONDS=300 \
 MAP_POLL_INTERVAL_SECONDS=5 \
-go build -mod=vendor ./cmd/ws-server && ./ws-server
+go run ./cmd/ws-server
 ```
 
 The server expects credentials at runtime via the Home Assistant integration (or
@@ -30,7 +30,7 @@ curl -X POST http://localhost:8080/auth/send_code        # -> {"sent":true,"meth
 curl -X POST "http://localhost:8080/auth/verify?code=123456"
 ```
 
-Hit `http://localhost:8080/healthz` for readiness and `ws://localhost:8080/ws`
+Hit `http://localhost:8080/healthz` for liveness and `ws://localhost:8080/ws`
 for the stream. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full
 API.
 
@@ -66,6 +66,10 @@ version directly.
 
 CI authenticates to the private repo with a **read-only SSH deploy key** scoped
 to `go-xiaomi-home`:
+
+Dependabot runs don't see Actions secrets. For CI to pass on its pull requests,
+add the same key as a **Dependabot** secret too (Settings → Secrets and variables
+→ Dependabot).
 
 1. Generate a keypair: `ssh-keygen -t ed25519 -f deploy -N ""`.
 2. Add `deploy.pub` as a **read-only deploy key** on `go-xiaomi-home`
@@ -113,6 +117,7 @@ Or, once `go-xiaomi-home` is tagged, pin a released version:
 │   ├── mapcache.go              # Map cache, live-stream manager, map.png
 │   ├── commands.go              # /device/{did}/{action} routes
 │   ├── hub.go                   # Websocket hub
+│   ├── http.go                  # Access control + HTTP helpers
 │   └── retry.go                 # Exponential backoff
 ├── docs/ARCHITECTURE.md         # Full API reference & architecture
 └── rootfs/                      # s6-overlay v3 service tree

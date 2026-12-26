@@ -10,3 +10,8 @@ configuration:
     name: 地图轮询间隔
     description: >-
       清扫进行时刷新实时扫地机地图的频率（秒，最小值为 2，设为 0 可禁用实时地图推送）。
+  api_token:
+    name: API 令牌
+    description: >-
+      设置后，客户端必须发送此令牌（Authorization: Bearer）。请在 Xiaomi Home 集成（高于 1.3.0
+      版本）中填写相同的令牌。

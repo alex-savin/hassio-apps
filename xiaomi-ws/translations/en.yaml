@@ -11,3 +11,9 @@ configuration:
     description: >-
       How often to refresh the live vacuum map while a clean is running, in
       seconds (minimum 2, 0 to disable live map streaming).
+  api_token:
+    name: API Token
+    description: >-
+      If set, clients must send this token (Authorization: Bearer).
+      Enter the same token in the Xiaomi Home integration, which needs a
+      version newer than 1.3.0.
