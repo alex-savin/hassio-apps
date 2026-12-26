@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-26
+
+### Added
+
+- Watchdog support. If **Watchdog** is on, Home Assistant restarts the app when
+  it stops responding or an update from MySubaru hangs for more than an hour. An
+  outage of MySubaru or a rejected login does not cause a restart.
+- `/healthz` answers 503 if updates are stuck.
+
 ## [1.3.1] - 2026-12-26
 
 ### Changed

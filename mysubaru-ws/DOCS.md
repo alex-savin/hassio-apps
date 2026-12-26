@@ -25,7 +25,7 @@ curl -X POST http://localhost:8080/auth/config \
 	}'
 ```
 
-Hit `http://localhost:8080/healthz` for readiness and `ws://localhost:8080/ws` for the stream.
+Hit `http://localhost:8080/healthz` for liveness and `ws://localhost:8080/ws` for the stream.
 
 ## Project Structure
 

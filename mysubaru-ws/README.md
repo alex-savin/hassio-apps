@@ -14,6 +14,8 @@ Home Assistant app (formerly called add-on) that logs in to MySubaru and provide
 
 The app stores the credentials, so it logs in by itself after a restart. The log says so if MySubaru rejects them or asks for a verification code.
 
+Turn on **Watchdog** on the app's page to have Home Assistant restart the app if it crashes, stops responding, or gets stuck. It is not restarted because MySubaru is unavailable or rejects the login.
+
 ## Features
 
 - Vehicle status via websocket, sent to the integration after every poll and command
@@ -59,7 +61,7 @@ vehicle sent its state; `timestamp` is only when the app fetched it.
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/healthz` | GET | Liveness check |
+| `/healthz` | GET | Liveness check: `ok`, or 503 if updates from MySubaru are stuck. Used by the watchdog |
 | `/ws` | GET | WebSocket vehicle status stream |
 | `/auth/config` | POST | Set credentials |
 | `/auth/status` | GET | Check auth state |
