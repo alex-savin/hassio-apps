@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-26
+
+### Added
+
+- **Watchdog for a silent receiver**: rtl_tcp and rtlamr are restarted when no
+  message from the configured meters arrives for 30 minutes, as with a dongle
+  that hangs. The new option `watchdog_timeout` changes the time, and `0` turns
+  it off.
+- The documentation explains the **Watchdog** switch on the app's page. Home
+  Assistant only acts on the app's health check when it is on.
+
 ## [1.2.0] - 2026-12-26
 
 ### Fixed
@@ -185,7 +196,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `custom_parameters.rtlamr` - Additional rtlamr arguments
 - `meters` - List of meter configurations with protocol, format, and Home Assistant attributes
 
-[Unreleased]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.2.0...HEAD
+[Unreleased]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.1.1...1.2.0
 [1.1.1]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.0.1...1.1.0

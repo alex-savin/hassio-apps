@@ -19,6 +19,10 @@
         "rtltcp_host": {
           "name": "RTL-TCP Host",
           "description": "Optional external rtl_tcp server address (host:port)"
+        },
+        "watchdog_timeout": {
+          "name": "Watchdog Timeout",
+          "description": "Seconds without a message from the meters after which the receiver is restarted (default 1800, 0 turns this off)"
         }
       }
     },

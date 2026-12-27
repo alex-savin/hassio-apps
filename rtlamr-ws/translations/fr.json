@@ -19,6 +19,10 @@
         "rtltcp_host": {
           "name": "Hôte RTL-TCP",
           "description": "Adresse optionnelle du serveur rtl_tcp externe (hôte:port)"
+        },
+        "watchdog_timeout": {
+          "name": "Délai du Watchdog",
+          "description": "Secondes sans message des compteurs après lesquelles le récepteur est redémarré (1800 par défaut, 0 pour désactiver)"
         }
       }
     },

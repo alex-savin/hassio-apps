@@ -26,6 +26,16 @@ The add-on uses three components working together:
 | `verbosity` | `info` | Log level: `debug`, `info`, `warn`, `error` |
 | `device_id` | `"0"` | RTL-SDR device index |
 | `rtltcp_host` | `""` | External rtl_tcp server (optional) |
+| `watchdog_timeout` | `1800` | Seconds without a message from the meters after which the receiver is restarted; `0` turns this off |
+
+### Watchdog
+
+The app restarts rtl_tcp and rtlamr by itself when one of them stops, or when no
+message from the meters arrives for `watchdog_timeout` seconds.
+
+Turn on **Watchdog** on the app's **Info** page as well. Home Assistant then
+restarts the whole app when it stops, or when for about five minutes it does not
+answer or cannot get the receiver to run.
 
 ### Custom Parameters
 

@@ -19,6 +19,10 @@
         "rtltcp_host": {
           "name": "Host RTL-TCP",
           "description": "Dirección opcional del servidor rtl_tcp externo (host:puerto)"
+        },
+        "watchdog_timeout": {
+          "name": "Tiempo Límite del Watchdog",
+          "description": "Segundos sin mensajes de los medidores tras los que se reinicia el receptor (1800 por defecto, 0 lo desactiva)"
         }
       }
     },

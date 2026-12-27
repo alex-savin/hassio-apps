@@ -19,6 +19,10 @@
         "rtltcp_host": {
           "name": "RTL-TCP Host",
           "description": "Optionale externe rtl_tcp Serveradresse (Host:Port)"
+        },
+        "watchdog_timeout": {
+          "name": "Watchdog-Zeitlimit",
+          "description": "Sekunden ohne Nachricht der Zähler, nach denen der Empfänger neu gestartet wird (Standard 1800, 0 schaltet dies aus)"
         }
       }
     },
