@@ -1,6 +1,6 @@
 ---
 name: Emporia Vue Websocket
-version: "1.1.0"
+version: "1.2.0"
 slug: emporia-vue-ws
 description: >-
   Exposes Emporia Vue energy monitor data over websocket
@@ -17,6 +17,7 @@ ports_description:
 schema:
   log_level: "list(debug|info|warn|error)"
   poll_interval_seconds: int?
+  api_token: "password?"
 options:
   log_level: info
   poll_interval_seconds: 60

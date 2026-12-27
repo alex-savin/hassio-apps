@@ -10,5 +10,11 @@ configuration:
     description: >-
       Wie oft (in Sekunden) die Emporia-API nach neuen
       Daten abgefragt werden soll.
+  api_token:
+    name: API-Token
+    description: >-
+      Falls gesetzt, müssen Clients dieses Token senden (Authorization:
+      Bearer). Dasselbe Token in der Emporia-Vue-Integration eintragen (neuer
+      als Version 1.0.0).
 network:
   8080/tcp: WebSocket- und Health-Endpunkte

@@ -10,5 +10,11 @@ configuration:
     description: >-
       Fréquence (en secondes) d'interrogation de l'API
       Emporia pour obtenir de nouvelles données.
+  api_token:
+    name: Jeton d'API
+    description: >-
+      S'il est défini, les clients doivent envoyer ce jeton (Authorization:
+      Bearer). Saisissez le même jeton dans l'intégration Emporia Vue (plus
+      récente que la version 1.0.0).
 network:
   8080/tcp: Points d'accès WebSocket et de santé
