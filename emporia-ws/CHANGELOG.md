@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-26
+
+### Added
+
+- Watchdog support. If **Watchdog** is on, Home Assistant restarts the app when
+  it stops responding or a poll hangs for more than an hour. An outage of Emporia
+  or a rejected login does not cause a restart
+- `/healthz` answers 503 if polling is stuck
+
+### Changed
+
+- The app accepts connections while it logs in with the stored credentials
+
+### Fixed
+
+- Requests to Emporia and logins have a time limit of 30 seconds; a connection
+  that hangs stopped the updates until the app was restarted
+- A client that doesn't read its messages no longer blocks the others
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

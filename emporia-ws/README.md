@@ -19,6 +19,8 @@ This Home Assistant add-on exposes Emporia Vue energy monitor data over a WebSoc
 3. Start the add-on
 4. Connect to the WebSocket endpoint and authenticate with your Emporia credentials
 
+Turn on **Watchdog** on the app's page to have Home Assistant restart the app if it crashes, stops responding, or gets stuck. It is not restarted because Emporia is unavailable or rejects the login.
+
 ## Configuration
 
 | Option | Description | Default |
