@@ -25,6 +25,7 @@ This Home Assistant add-on exposes Emporia Vue energy monitor data over a WebSoc
 |--------|-------------|---------|
 | `log_level` | Logging verbosity (debug, info, warn, error) | `info` |
 | `poll_interval_seconds` | How often to poll Emporia API (in seconds) | `60` |
+| `api_token` | Token that clients must send as `Authorization: Bearer <token>` | (none) |
 
 ## Quick Start
 

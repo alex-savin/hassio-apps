@@ -29,7 +29,7 @@ Sent immediately upon connection.
 {
   "type": "hello",
   "version": "1.0.0",
-  "capabilities": ["usage", "control", "channels", "push"]
+  "capabilities": ["usage", "control", "channels", "push", "usage_day"]
 }
 ```
 
@@ -89,13 +89,20 @@ Push message broadcast to all authenticated clients at the configured poll inter
   "type": "snapshot",
   "timestamp": "2026-01-12T12:00:00Z",
   "devices": [...],
-  "usage": {...}
+  "usage": {...},
+  "usage_day": {...}
 }
 ```
 
+`usage` is the energy used in the last minute. `usage_day` is the energy used
+since midnight in each device's time zone; count energy from it, as it depends
+neither on the poll interval nor on receiving every snapshot. It is omitted if
+only that call to the Emporia API failed. No snapshot is sent if polling failed.
+
 ### toggle_outlet_ack / toggle_evse_ack
 
-Acknowledgement of control requests with resulting state.
+Sent once Emporia confirmed the command. If it did not, an `error` with the code
+`unavailable` is sent instead.
 
 ```json
 {
@@ -126,10 +133,15 @@ Error response.
 {
   "type": "error",
   "request_id": "...",
-  "code": "unauthorized|bad_request|unsupported",
+  "code": "unauthorized|unavailable|bad_request|unsupported",
   "message": "Error description"
 }
 ```
+
+In reply to `authenticate`, `unauthorized` means that Emporia rejected the
+credentials, and `unavailable` that the login failed for another reason and can
+be retried. For other requests, `unavailable` means that the call to Emporia
+failed.
 
 ## Client → Server Messages
 
@@ -217,11 +229,11 @@ Control an EV charger.
 | `ADDON_PORT` | Listen port | `8080` |
 | `POLL_INTERVAL_SECONDS` | Polling interval for Emporia API | `60` |
 | `LOG_LEVEL` | Logging level (debug, info, warn, error) | `info` |
-| `WS_AUTH_TOKEN` | Optional shared secret for WebSocket auth | (none) |
+| `WS_AUTH_TOKEN` | Optional shared secret for WebSocket auth, set by the option `api_token` | (none) |
 | `CREDENTIALS_FILE` | Path to Emporia API credentials | `/data/credentials.yaml` |
 
 ## Security
 
 - **Credential persistence**: Credentials are stored in `/data/user_credentials.yaml` (mode 0600) and loaded on startup.
-- **Optional WebSocket shared secret**: Set `WS_AUTH_TOKEN`; the server expects `Authorization: Bearer <token>` or `?token=` query parameter.
+- **Optional WebSocket shared secret**: Set the option `api_token` (`WS_AUTH_TOKEN`); the server expects `Authorization: Bearer <token>` or `?token=` query parameter.
 - **Emporia API tokens**: Cached in `EMPORIA_CREDENTIALS_FILE` (default `/data/credentials.yaml`).

@@ -5,6 +5,36 @@ All notable changes to the Emporia Vue Websocket Add-on will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- Snapshots contain the energy used since midnight (`usage_day`), so that
+  clients can count energy whatever the poll interval is
+- New state is pushed right after an outlet or EV charger is switched
+- `api_token` option: clients must send it as `Authorization: Bearer <token>`.
+  The integration needs a version newer than 1.0.0 for it
+- New icon and logo
+
+### Changed
+
+- A failed login replies `unavailable` instead of `unauthorized` unless Emporia
+  rejected the credentials
+- Migrated CI to the new Home Assistant builder actions
+
+### Fixed
+
+- A failed usage call no longer broadcasts a snapshot without usage
+- The Emporia password is no longer written to the debug log
+- A command for an outlet or EV charger that Emporia did not confirm replies with
+  an error; it was acknowledged as if it had succeeded
+- Switching an EV charger no longer turns off its off-peak schedule
+- A wrong Emporia password is no longer accepted while an earlier login is still
+  cached. The app logs in to Emporia once more after the update
+- An expired session is renewed with the stored password
+
 ## [1.1.0] - 2026-06-10
 
 ### Added

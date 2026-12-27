@@ -6,5 +6,11 @@ configuration:
   poll_interval_seconds:
     name: Poll Interval
     description: How often (in seconds) to poll the Emporia API for new data.
+  api_token:
+    name: API Token
+    description: >-
+      If set, clients must send this token (Authorization: Bearer). Enter the
+      same token in the Emporia Vue integration, which needs a version newer
+      than 1.0.0.
 network:
   8080/tcp: WebSocket and health endpoints

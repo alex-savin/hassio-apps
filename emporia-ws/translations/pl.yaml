@@ -10,5 +10,11 @@ configuration:
     description: >-
       Jak często (w sekundach) odpytywać API Emporia
       o nowe dane.
+  api_token:
+    name: Token API
+    description: >-
+      Jeśli jest ustawiony, klienci muszą wysyłać ten token (Authorization:
+      Bearer). Wpisz ten sam token w integracji Emporia Vue (nowszej niż
+      wersja 1.0.0).
 network:
   8080/tcp: Punkty końcowe WebSocket i health
