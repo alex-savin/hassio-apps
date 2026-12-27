@@ -47,6 +47,8 @@ Each meter requires:
 | `unit_of_measurement` | No | Unit: `gal`, `kWh`, `CCF`, etc. |
 | `device_class` | No | HA class: `water`, `energy`, `gas` |
 | `state_class` | No | HA state: `total_increasing` |
+| `expire_after` | No | Seconds without a reading after which the sensor becomes unavailable |
+| `force_update` | No | Record every reading, even when the value has not changed |
 
 ### Supported Protocols
 
@@ -67,9 +69,6 @@ general:
   verbosity: info
   device_id: "0"
 
-custom_parameters:
-  rtlamr: "-unique=true"
-
 meters:
   - id: 12345678
     protocol: r900
@@ -89,7 +88,8 @@ To discover meters in range, check the add-on logs after starting. The rtlamr to
 | Endpoint | Description |
 |----------|-------------|
 | `/ws` | WebSocket for real-time readings |
-| `/health` | Health check (returns 200 OK) |
+| `/health` | The service runs (returns 200 OK) |
+| `/healthz` | The receiver runs (returns 200 OK, or 503 while it is down) |
 | `/status` | Service status information |
 
 ## WebSocket Messages
@@ -117,7 +117,7 @@ Readings are broadcast as JSON:
 - Verify RTL-SDR is connected and visible in Hardware settings
 - Check meter ID and protocol are correct
 - Ensure you're within range of the meter (100-500m typical)
-- Try adjusting gain: `custom_parameters.rtlamr: "-gainbyindex=29"`
+- Try a fixed gain: `custom_parameters.rtlamr: "-gainbyindex=28"` (the highest of the 29 steps of most dongles, which count from 0). Without a gain option the gain is automatic
 
 ### USB Device Not Found
 - Go to **Settings** → **System** → **Hardware**
