@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-26
+
+These changes need version 1.4.0 of the MySubaru integration.
+
+### Added
+
+- Home Assistant finds the app by itself and offers to set up the integration.
+- Verification codes can be sent by text message, too.
+- `/auth/status` tells why a login was rejected (`reason`), if MySubaru rejected
+  the PIN (`pin_rejected`), and where a verification code can be sent
+  (`contact_methods`).
+
+### Changed
+
+- A new PIN can be set without logging in to MySubaru again.
+- Failed requests to `/auth/*` answer with JSON, which has a `reason` that the
+  integration can translate (go-mysubaru v2.2.0).
+
 ## [1.4.0] - 2026-12-26
 
 ### Added
