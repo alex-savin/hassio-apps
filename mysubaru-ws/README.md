@@ -65,7 +65,7 @@ vehicle sent its state; `timestamp` is only when the app fetched it.
 | `/ws` | GET | WebSocket vehicle status stream |
 | `/auth/config` | POST | Set credentials |
 | `/auth/status` | GET | Check auth state |
-| `/auth/send_code` | POST | Request verification code |
+| `/auth/send_code` | POST | Request verification code (`?method=phone` for a text message) |
 | `/auth/verify` | POST | Verify code (`?code=123456`) |
 | `/auth/refresh_vehicles` | POST | Force refresh vehicle list |
 

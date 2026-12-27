@@ -1,6 +1,6 @@
 ---
 name: MySubaru Websocket
-version: "1.4.0"
+version: "1.5.0"
 slug: mysubaru-ws
 description: >-
   Exposes MySubaru vehicle state over websocket for Home Assistant integration.
@@ -9,6 +9,10 @@ arch:
   - aarch64
 startup: services
 init: false
+# Lets Home Assistant find the app and offer to set up the integration
+hassio_api: true
+discovery:
+  - mysubaru
 ports:
   8080/tcp: null
 ports_description:
