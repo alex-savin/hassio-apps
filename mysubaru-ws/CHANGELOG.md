@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-26
+
+### Fixed
+
+- After unlocking from Home Assistant, a vehicle locked with the key was shown as
+  unlocked until the app restarted or locked it again. The app had marked the hood
+  as unlocked, too, which no report corrects (go-mysubaru v2.2.1).
+
 ## [1.5.0] - 2026-12-26
 
 These changes need version 1.4.0 of the MySubaru integration.
