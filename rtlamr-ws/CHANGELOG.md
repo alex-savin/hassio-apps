@@ -7,6 +7,63 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
+### Fixed
+
+- **The receiver could freeze for good**: rtl_tcp's output was not read after it
+  started. Once about 64 KiB had piled up (it prints whenever rtlamr falls
+  behind), rtl_tcp blocked and stopped sending samples. All output is now read
+  for as long as the process runs.
+- **rtl_tcp was never restarted**: when it stopped, or lost the USB dongle, only
+  rtlamr was restarted, without success and without end. Both are now restarted
+  together, after a delay that grows from 2 seconds to a minute. A missing dongle
+  at the start no longer stops the app either; it keeps trying.
+- **A start that never finished**: a process that does not report ready within 30
+  seconds is now an error, so a changed log format can no longer leave the app
+  waiting silently, as in 1.1.0.
+- **Lost arguments**: an argument equal to an earlier one was dropped, even when
+  it was another option's value. `rtltcp: "-P 0"` with device `0`, for example,
+  started rtl_tcp with a `-d` without a value.
+- **Late `last_seen`**: readings received during `sleep_for` got the time the
+  sleep ended. They now keep the time they were received.
+- **Lost leading digits**: a reading with more digits than its `format` has `#`s
+  lost the first ones (`1234567890` became `234567.890`).
+- **`expire_after` and `force_update` had no effect** on a meter whose reading did
+  not change, since rtlamr dropped the repeats. They now get through for meters
+  with one of these options (needs version 1.1.0 of the integration). With
+  `force_update` Home Assistant therefore records noticeably more states; remove
+  the option from meters that do not need it.
+- A reading that is not a number is ignored, instead of being sent as text.
+- The names and descriptions of the options inside `general`,
+  `custom_parameters` and `meters` appear in the configuration screen.
+- The release workflow can commit the new version to `config.yaml`.
+- `rtltcp_host` accepts host names with a hyphen.
+- Errors of rtl_tcp and rtlamr are part of the log at every log level, and no
+  longer only at `debug`.
+
+### Changed
+
+- Updated rtlamr to `v0.9.7` (was `v0.9.5`). **Gain options now work**: v0.9.5
+  ignored `-gainbyindex`, `-tunergain` and the other tuner options. If you set
+  `-gainbyindex=29`, as the documentation suggested, change it to `28` or lower:
+  most dongles have the steps 0 to 28, and rtlamr now refuses to start with one
+  that does not exist.
+- Without a gain option the app asks rtlamr for automatic gain explicitly, since
+  v0.9.7 selects manual gain by itself.
+- Updated rtl-sdr to `v2.0.3`, the base image to `22.0.0` (Alpine 3.25), and the
+  Go toolchain to 1.27.
+- `/healthz` returns `503` while the receiver is down, and is the container's new
+  health check. `/health` still answers as long as the service runs.
+- `/status` has a new field, `receiver_running`.
+- New icon and logo, at 256 pixels instead of 6 MB of images. The SVG sources are
+  in `docs/images`.
+
+### Documentation
+
+- Corrected the message format, the `/status` response and the notes on access in
+  the API reference, and the log levels in the configuration guide.
+
 ## [1.1.1] - 2026-07-17
 
 ### Fixed
@@ -128,7 +185,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `custom_parameters.rtlamr` - Additional rtlamr arguments
 - `meters` - List of meter configurations with protocol, format, and Home Assistant attributes
 
-[Unreleased]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.1.1...HEAD
+[Unreleased]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.1.1...1.2.0
 [1.1.1]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.0.1...1.1.0
 [1.0.1]: https://github.com/alex-savin/hassio-app-rtlamr-ws/compare/1.0.0...1.0.1

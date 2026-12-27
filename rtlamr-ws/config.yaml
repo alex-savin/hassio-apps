@@ -1,6 +1,6 @@
 ---
 name: RTL-SDR Automatic Meter Reading Receiver
-version: 1.1.1
+version: 1.2.0
 slug: rtlamr_ws
 url: https://github.com/alex-savin/hassio-app-rtlamr-ws
 description: RTL-SDR Automatic Meter Reading Bridge
@@ -23,7 +23,7 @@ schema:
     sleep_for: "int?"
     verbosity: "list(debug|info|warn|error)"
     device_id: "str?"
-    rtltcp_host: match(([\w\d\.]+):(\d+))?
+    rtltcp_host: 'match(^[\w.-]+:\d+$)?'
   custom_parameters:
     rtltcp: "str?"
     rtlamr: "str?"
