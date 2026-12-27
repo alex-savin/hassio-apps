@@ -11,7 +11,7 @@ Connect to `ws://<addon-ip>:8080/ws`
 | Endpoint | Description |
 |----------|-------------|
 | `/ws` | WebSocket connection |
-| `/healthz` | Liveness check (returns `ok`) |
+| `/healthz` | Liveness check: `ok`, or 503 if polling is stuck. Used by the watchdog |
 | `/metrics` | Plain-text metrics (connections, messages) |
 | `/auth/status` | JSON authentication status |
 
