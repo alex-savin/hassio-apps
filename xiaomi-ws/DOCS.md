@@ -114,7 +114,9 @@ Or, once `go-xiaomi-home` is tagged, pin a released version:
 │   ├── state.go                 # Auth/session state + serialized client access
 │   ├── auth.go                  # /auth/* routes + 2FA flow
 │   ├── devices.go               # Vacuum polling + status parsing + snapshots
-│   ├── mapcache.go              # Map cache, live-stream manager, map.png
+│   ├── mapcache.go              # Map cache, live-stream manager, map.png, map.json
+│   ├── mapgeometry.go           # Outlines of the rooms, the robot's track, coverage
+│   ├── roomlog.go               # When the rooms were last cleaned
 │   ├── commands.go              # /device/{did}/{action} routes
 │   ├── hub.go                   # Websocket hub
 │   ├── http.go                  # Access control + HTTP helpers

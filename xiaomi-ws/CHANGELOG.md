@@ -6,6 +6,23 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- `map.json` endpoint: the map as shapes, with the outline of every room, the
+  robot, its track, and how much of every room it has covered. The map card of the
+  integration draws the map with it.
+- `last_cleaned` for every room. The app works it out from the robot's track at the
+  end of a job, and keeps it across restarts. This needs
+  `map_poll_interval_seconds` above 0.
+- The room that the robot is in.
+
+### Fixed
+
+- Start after a pause cleaned everything, instead of continuing with the rest of
+  the chosen rooms or zones.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

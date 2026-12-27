@@ -19,7 +19,8 @@ Turn on **Watchdog** on the app's page to have Home Assistant restart the app if
 ## Features
 
 - State of every robot vacuum of the account via websocket: activity, battery, fan speed and rooms
-- Live map while cleaning, as a PNG image with the names of the rooms
+- Live map while cleaning, as a PNG image with the names of the rooms, and as shapes for the integration's map card
+- When each room was last cleaned
 - Commands: start, stop, pause, return to the dock, locate, fan speed, and cleaning of single rooms
 - Verification by email or phone, needed only once per device ID
 - Watchdog support
@@ -32,12 +33,14 @@ Other devices of the account are ignored.
 |--------|-------------|---------|
 | `log_level` | Log verbosity (`debug`, `info`, `warn`, `error`) | `info` |
 | `poll_interval_seconds` | How often to fetch the state of the vacuums. It is also fetched a few seconds after each command | `300` (5 min) |
-| `map_poll_interval_seconds` | How often to update the state and the live map while a vacuum is cleaning (at least 2). `0` turns this off, so that only `poll_interval_seconds` applies | `5` |
+| `map_poll_interval_seconds` | How often to update the state and the live map while a vacuum is cleaning (at least 2). `0` turns this off, so that only `poll_interval_seconds` applies, and the app doesn't notice which rooms were cleaned | `5` |
 | `api_token` | If set, clients must send `Authorization: Bearer <token>`. Enter the same token in the integration, which needs version 1.4.0 or newer | - |
 
 Very short intervals can make Xiaomi limit your requests.
 
 The Mi account is not an option of the app: the integration sends it during its setup. The app stores it, with its password, in `/data/credentials.json`, and the login session in `/data/session.json`. Backups of the app contain both files.
+
+When the rooms were last cleaned is kept in `/data/rooms.json`. A room counts as cleaned if the robot has covered at least half of the floor that it can reach. If you chose rooms, only those count.
 
 ## Port Configuration
 
@@ -76,7 +79,7 @@ To connect from another machine, use `ws://<ha-host>:<host_port>/ws`.
 
 ### Vacuum Data (`GET /device/{did}/{action}`)
 
-`status` (the vacuum's own status data), `rooms` (segment IDs and names), `map.png` (the latest map)
+`status` (the vacuum's own status data), `rooms` (segment IDs, names, and when each room was last cleaned), `map.png` (the latest map), `map.json` (the same map as shapes)
 
 ## Documentation
 
