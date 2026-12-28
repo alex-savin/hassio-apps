@@ -46,14 +46,16 @@ Turn on **Watchdog** on the app's page to have Home Assistant restart the app if
 
 MySubaru only stores what the vehicle last sent. The vehicle sends its state on
 some events, such as the end of a trip, but not every time it is locked or
-unlocked. So it can be shown as unlocked although it was locked with the key a
-moment after parking, however often MySubaru is polled.
+unlocked. So the state from the end of a trip can be wrong a moment later,
+however often MySubaru is polled: the car is shown as locked although it was
+unlocked to get out, or as unlocked although it was locked with the key.
 
 Only a location request makes the vehicle send its current state. The app sends
-one every `location_poll_interval_seconds`, and one three minutes after the
-vehicle was reported as unlocked. A door that is unlocked with the key can still
-go unnoticed until the next one. `ReportedAt` in the vehicle data is when the
-vehicle sent its state; `timestamp` is only when the app fetched it.
+one every `location_poll_interval_seconds`, and one three minutes after every new
+report. A door that is locked or unlocked with the key after that can still go
+unnoticed until the next one. `ReportedAt` in the vehicle data is when the vehicle
+last sent a report by itself, which a location request doesn't change; `timestamp`
+is only when the app fetched the data.
 
 ## Endpoints
 

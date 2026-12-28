@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-28
+
+### Fixed
+
+- **An unlocked car could be shown as locked for up to an hour after a trip.** The
+  report at the end of a trip can still say that the doors are locked, although
+  they are unlocked to get out. The app now asks the car again 3 minutes after
+  every new report, not only if it says that the car is unlocked. This is about
+  one more request per trip, and none if `location_poll_interval_seconds` is 0.
+- After locking or unlocking from Home Assistant, the state that a location request
+  returned could be ignored until the next trip.
+
 ## [1.5.1] - 2026-12-26
 
 ### Fixed

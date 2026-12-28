@@ -1,6 +1,6 @@
 ---
 name: MySubaru Websocket
-version: "1.5.1"
+version: "1.5.2"
 slug: mysubaru-ws
 description: >-
   Exposes MySubaru vehicle state over websocket for Home Assistant integration.
