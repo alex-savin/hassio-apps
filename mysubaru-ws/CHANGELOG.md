@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-28
+
+### Fixed
+
+- `run_time` of a remote start is no longer replaced by the time of the climate
+  profile. Without it, the time of the profile is still used (go-mysubaru v2.3.0).
+
 ## [1.5.2] - 2026-12-28
 
 ### Fixed
